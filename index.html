@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameLibrary - игровая библиотека</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1b2838 0%, #0f1a24 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .header {
+            background: #171d25;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #66c0f4, #1999ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 20px rgba(102, 192, 244, 0.5);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: #b8b6b4;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #fff;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 1px solid #66c0f4;
+            color: #66c0f4;
+        }
+
+        .btn-login:hover {
+            background: #66c0f4;
+            color: #fff;
+        }
+
+        .btn-register {
+            background: #66c0f4;
+            color: #fff;
+        }
+
+        .btn-register:hover {
+            background: #1999ff;
+            transform: scale(1.05);
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .search-section {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-title {
+            font-size: 18px;
+            color: #66c0f4;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: 1fr auto auto auto auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .search-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .search-group label {
+            font-size: 12px;
+            color: #8f98a0;
+            text-transform: uppercase;
+        }
+
+        .search-input {
+            background: #2a3f4a;
+            border: 1px solid #3b4f5c;
+            color: #fff;
+            padding: 10px;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #66c0f4;
+        }
+
+        .search-select {
+            background: #2a3f4a;
+            border: 1px solid #3b4f5c;
+            color: #fff;
+            padding: 10px;
+            border-radius: 4px;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .btn-search {
+            background: #66c0f4;
+            color: #fff;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            height: 40px;
+        }
+
+        .btn-search:hover {
+            background: #1999ff;
+            transform: translateY(-2px);
+        }
+
+        .btn-reset {
+            background: transparent;
+            border: 1px solid #4e5d6b;
+            color: #acb8c4;
+            padding: 9px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            height: 40px;
+        }
+
+        .btn-reset:hover {
+            border-color: #66c0f4;
+            color: #fff;
+        }
+
+        .categories {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .category-tag {
+            background: #2a3f4a;
+            color: #acb8c4;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            border: 1px solid transparent;
+        }
+
+        .category-tag:hover {
+            background: #3b5f70;
+            color: #fff;
+        }
+
+        .category-tag.active {
+            background: #66c0f4;
+            color: #fff;
+            border-color: #1999ff;
+        }
+
+        .games-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .games-title {
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .games-count {
+            color: #66c0f4;
+            font-size: 16px;
+        }
+
+        .sort-select {
+            background: #2a3f4a;
+            border: 1px solid #3b4f5c;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background: #1f2c38;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid #2a3f4a;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-color: #66c0f4;
+        }
+
+        .game-image {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(135deg, #2a3f4a, #1a2a33);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .game-image span {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #66c0f4;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .game-info {
+            padding: 15px;
+        }
+
+        .game-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .game-category {
+            font-size: 12px;
+            color: #66c0f4;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .game-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #acb8c4;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .game-price span {
+            background: #2e7d5e;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .game-tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .game-tag {
+            background: #2a3f4a;
+            color: #acb8c4;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .pagination-btn {
+            background: #2a3f4a;
+            color: #acb8c4;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background: #66c0f4;
+            color: #fff;
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .pagination-info {
+            color: #acb8c4;
+            font-size: 14px;
+        }
+
+        .page-numbers {
+            display: flex;
+            gap: 5px;
+        }
+
+        .page-number {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2a3f4a;
+            color: #acb8c4;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .page-number:hover {
+            background: #3b5f70;
+            color: #fff;
+        }
+
+        .page-number.active {
+            background: #66c0f4;
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">🎮</div>
+                GameLibrary
+            </a>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link">Магазин</a>
+                <a href="#" class="nav-link">Библиотека</a>
+                <a href="#" class="nav-link">Сообщество</a>
+                <a href="#" class="nav-link">Поддержка</a>
+            </nav>
+            <div class="user-actions">
+                <button class="btn btn-login">Войти</button>
+                <button class="btn btn-register">Регистрация</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="search-section">
+            <div class="search-title">🔍 Поиск игр</div>
+            <div class="search-grid">
+                <div class="search-group" style="grid-column: span 2;">
+                    <label>Название</label>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Введите название...">
+                </div>
+                <div class="search-group">
+                    <label>Категория</label>
+                    <select class="search-select" id="categoryFilter">
+                        <option value="">Все</option>
+                        <option value="rpg">RPG</option>
+                        <option value="action">Экшн</option>
+                        <option value="indie">Инди</option>
+                        <option value="simulation">Симуляторы</option>
+                    </select>
+                </div>
+                <div class="search-group">
+                    <label>Цена от</label>
+                    <input type="number" class="search-input" id="minPrice" placeholder="0">
+                </div>
+                <div class="search-group">
+                    <label>Цена до</label>
+                    <input type="number" class="search-input" id="maxPrice" placeholder="5000">
+                </div>
+                <button class="btn-search" onclick="applyFilters()">Найти</button>
+                <button class="btn-reset" onclick="resetFilters()">Сброс</button>
+            </div>
+        </div>
+
+        <div class="categories">
+            <span class="category-tag active" onclick="filterByCategory('')">Все</span>
+            <span class="category-tag" onclick="filterByCategory('rpg')">🎮 RPG</span>
+            <span class="category-tag" onclick="filterByCategory('action')">⚔️ Экшн</span>
+            <span class="category-tag" onclick="filterByCategory('indie')">🎨 Инди</span>
+            <span class="category-tag" onclick="filterByCategory('simulation')">🚜 Симуляторы</span>
+        </div>
+
+        <div class="games-header">
+            <div>
+                <span class="games-title" id="gamesTitle">Популярные игры</span>
+                <span class="games-count" id="gamesCount">0 игр</span>
+            </div>
+            <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+                <option value="new">Новинки</option>
+                <option value="expensive">Дорогие</option>
+                <option value="cheap">Дешёвые</option>
+                <option value="name">По алфавиту</option>
+            </select>
+        </div>
+
+        <div id="gamesGrid" class="games-grid"></div>
+
+        <div class="pagination" id="pagination"></div>
+    </main>
+
+    <script>
+        // === ДЕМО-ДАННЫЕ (игры) ===
+        const gamesData = [
+            {
+                id: 1,
+                name: "Cyberpunk 2077",
+                description: "Откройте мир будущего в Найт-Сити",
+                price: 1999,
+                category: "rpg",
+                inStock: true,
+                tags: ["rpg", "open-world", "futuristic"],
+                icon: "🌃"
+            },
+            {
+                id: 2,
+                name: "The Witcher 3: Wild Hunt",
+                description: "Станьте охотником на монстров",
+                price: 1499,
+                category: "rpg",
+                inStock: true,
+                tags: ["rpg", "fantasy", "open-world"],
+                icon: "🐺"
+            },
+            {
+                id: 3,
+                name: "Red Dead Redemption 2",
+                description: "Эпическое приключение на Диком Западе",
+                price: 2499,
+                category: "action",
+                inStock: true,
+                tags: ["action", "open-world", "western"],
+                icon: "🤠"
+            },
+            {
+                id: 4,
+                name: "Hollow Knight",
+                description: "Мрачный метроидвания",
+                price: 499,
+                category: "indie",
+                inStock: true,
+                tags: ["indie", "metroidvania", "2d"],
+                icon: "🐞"
+            },
+            {
+                id: 5,
+                name: "Stardew Valley",
+                description: "Расслабляющий симулятор фермера",
+                price: 399,
+                category: "simulation",
+                inStock: true,
+                tags: ["simulation", "farming", "indie"],
+                icon: "🌾"
+            },
+            {
+                id: 6,
+                name: "Elden Ring",
+                description: "Новая игра от создателей Dark Souls",
+                price: 2999,
+                category: "rpg",
+                inStock: true,
+                tags: ["rpg", "souls-like", "open-world"],
+                icon: "⚔️"
+            },
+            {
+                id: 7,
+                name: "God of War Ragnarok",
+                description: "Путешествие по скандинавской мифологии",
+                price: 3499,
+                category: "action",
+                inStock: true,
+                tags: ["action", "mythology", "story"],
+                icon: "🪓"
+            },
+            {
+                id: 8,
+                name: "Baldur's Gate 3",
+                description: "Эпическая RPG по D&D",
+                price: 2799,
+                category: "rpg",
+                inStock: true,
+                tags: ["rpg", "turn-based", "dnd"],
+                icon: "🎲"
+            },
+            {
+                id: 9,
+                name: "Celeste",
+                description: "Сложный платформер о горе и себе",
+                price: 299,
+                category: "indie",
+                inStock: true,
+                tags: ["indie", "platformer", "pixel"],
+                icon: "⛰️"
+            },
+            {
+                id: 10,
+                name: "Euro Truck Simulator 2",
+                description: "Станьте дальнобойщиком",
+                price: 599,
+                category: "simulation",
+                inStock: true,
+                tags: ["simulation", "driving", "relax"],
+                icon: "🚛"
+            },
+            {
+                id: 11,
+                name: "Grand Theft Auto V",
+                description: "Криминальная сага в Лос-Сантосе",
+                price: 1299,
+                category: "action",
+                inStock: true,
+                tags: ["action", "open-world", "crime"],
+                icon: "💰"
+            },
+            {
+                id: 12,
+                name: "Disco Elysium",
+                description: "Детективная RPG без боевки",
+                price: 899,
+                category: "rpg",
+                inStock: true,
+                tags: ["rpg", "detective", "story"],
+                icon: "🕵️"
+            }
+        ];
+
+        // Текущие настройки
+        let currentPage = 1;
+        const itemsPerPage = 8;
+        let currentCategory = '';
+        let currentSearch = '';
+        let currentMinPrice = 0;
+        let currentMaxPrice = 10000;
+        let currentSort = 'new';
+
+        // Загрузка при старте
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGames();
+        });
+
+        function renderGames() {
+            // Фильтрация
+            let filteredGames = gamesData.filter(game => {
+                // Поиск по названию
+                if (currentSearch && !game.name.toLowerCase().includes(currentSearch.toLowerCase())) {
+                    return false;
+                }
+                
+                // Категория
+                if (currentCategory && game.category !== currentCategory) {
+                    return false;
+                }
+                
+                // Цена
+                if (game.price < currentMinPrice || game.price > currentMaxPrice) {
+                    return false;
+                }
+                
+                return true;
+            });
+
+            // Сортировка
+            if (currentSort === 'expensive') {
+                filteredGames.sort((a, b) => b.price - a.price);
+            } else if (currentSort === 'cheap') {
+                filteredGames.sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'name') {
+                filteredGames.sort((a, b) => a.name.localeCompare(b.name));
+            } else {
+                // 'new' - просто оставляем как есть (в демо версии)
+                filteredGames = filteredGames;
+            }
+
+            // Обновляем счетчик
+            document.getElementById('gamesCount').textContent = filteredGames.length + ' игр';
+
+            // Пагинация
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedGames = filteredGames.slice(startIndex, endIndex);
+
+            // Рендерим карточки
+            const grid = document.getElementById('gamesGrid');
+            
+            if (paginatedGames.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px; color: #acb8c4;">
+                        <div style="font-size: 64px; margin-bottom: 20px;">😕</div>
+                        <h3>Игры не найдены</h3>
+                        <p>Попробуйте изменить параметры поиска</p>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML = paginatedGames.map(game => `
+                    <div class="game-card">
+                        <div class="game-image">
+                            ${game.icon}
+                            <span>${game.inStock ? 'В наличии' : 'Скоро'}</span>
+                        </div>
+                        <div class="game-info">
+                            <div class="game-name">${game.name}</div>
+                            <div class="game-category">${getCategoryLabel(game.category)}</div>
+                            <div class="game-price">
+                                ${game.price} ₽
+                                ${!game.inStock ? '<span>PRE-ORDER</span>' : ''}
+                            </div>
+                            <div class="game-tags">
+                                ${game.tags.slice(0, 3).map(tag => 
+                                    `<span class="game-tag">${tag}</span>`
+                                ).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Рендерим пагинацию
+            renderPagination(filteredGames.length);
+        }
+
+        function getCategoryLabel(category) {
+            const labels = {
+                'rpg': '🎮 RPG',
+                'action': '⚔️ Экшн',
+                'indie': '🎨 Инди',
+                'simulation': '🚜 Симулятор'
+            };
+            return labels[category] || category;
+        }
+
+        function renderPagination(totalItems) {
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            const container = document.getElementById('pagination');
+
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+
+            let html = `
+                <button class="pagination-btn" onclick="changePage(${currentPage - 1})" 
+                    ${currentPage === 1 ? 'disabled' : ''}>←</button>
+                <div class="page-numbers">
+            `;
+
+            for (let i = 1; i <= totalPages; i++) {
+                if (i <= 5) { // Показываем первые 5 страниц
+                    html += `<span class="page-number ${i === currentPage ? 'active' : ''}" 
+                        onclick="changePage(${i})">${i}</span>`;
+                }
+            }
+
+            if (totalPages > 5) {
+                html += '<span class="page-number">...</span>';
+            }
+
+            html += `
+                </div>
+                <button class="pagination-btn" onclick="changePage(${currentPage + 1})" 
+                    ${currentPage === totalPages ? 'disabled' : ''}>→</button>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function changePage(page) {
+            currentPage = page;
+            renderGames();
+        }
+
+        function applyFilters() {
+            currentSearch = document.getElementById('searchInput').value;
+            currentCategory = document.getElementById('categoryFilter').value;
+            currentMinPrice = parseInt(document.getElementById('minPrice').value) || 0;
+            currentMaxPrice = parseInt(document.getElementById('maxPrice').value) || 10000;
+            currentSort = document.getElementById('sortSelect').value;
+            currentPage = 1;
+            
+            renderGames();
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            document.getElementById('sortSelect').value = 'new';
+            
+            currentSearch = '';
+            currentCategory = '';
+            currentMinPrice = 0;
+            currentMaxPrice = 10000;
+            currentSort = 'new';
+            currentPage = 1;
+            
+            // Сброс активной категории
+            document.querySelectorAll('.category-tag').forEach(tag => {
+                tag.classList.remove('active');
+            });
+            document.querySelector('.category-tag').classList.add('active');
+            
+            renderGames();
+        }
+
+        function filterByCategory(category) {
+            document.querySelectorAll('.category-tag').forEach(tag => {
+                tag.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            document.getElementById('categoryFilter').value = category;
+            currentCategory = category;
+            currentPage = 1;
+            renderGames();
+        }
+    </script>
+</body>
+</html>
